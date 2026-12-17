@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Welding guides</title>
+<style>:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#e9e6e1;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#14110f}
+form{background:#fff;padding:28px 24px;border-radius:14px;width:min(360px,92vw);box-shadow:0 4px 24px #0001;text-align:center}
+h1{font-size:20px;margin:0 0 4px}p{margin:0 0 18px;color:#5b554e;font-size:14px}
+input{width:100%;font-size:18px;padding:12px;border:1.5px solid #bdb6ad;border-radius:10px;text-align:center;letter-spacing:.15em}
+button{width:100%;margin-top:12px;font:700 17px system-ui;padding:13px;border:0;border-radius:10px;background:#14110f;color:#fff}
+label{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:12px;font-size:14px;color:#5b554e}label input{width:auto}
+.err{color:#c8371e;font-size:14px;min-height:20px;margin-top:8px}</style></head><body>
+<form id="f"><h1>Welding guides</h1><p>أدخل الرقم السري · Enter the password</p>
+<input id="pw" type="password" inputmode="numeric" autocomplete="current-password" autofocus>
+<label><input id="rem" type="checkbox" checked> تذكّرني على هذا الجوال</label>
+<button>فتح · Open</button><div class="err" id="err"></div></form>
+<script>
+const D={s:"+TlznHem1m1UcZ5Fu7Zwuw==",i:"ZEXruj57kUV3P7x4",c:"WeMQaIFghzrY8hVBDDHxx9UtpuuizPJsCx4SMrreaa+9l3dI7boaKis5w4ys0MXB5DaD4KXpd11dKxK1OqEYoOsZzOfGG4sSzPZNCcTTop68kxqvuImJ/3QauNxCRWjojppZXG2SebE2+kYd1fJSLW//rDDY0jjttL/o4a6n7w8i2H8Jw8pozPs7VpkECREZbUtEfNsYZ9hNrp1H6u71WOwJX4IK548wCCty5zSJvy9o2F5Vmtjcv1obcmMnsU7p8LGCBdleBYIHolk4LO9CY/WBtvQX4kSTKL25LW8hDEOPjG+3KxroZ31krEBnZU99GyAI+P9kQI2vDhEi2teMWNYlqugBE19KB1eNg5JvdKMz+esMHYXGR9r1Ndb/wjwp07Jj1bN1aj2JToDZUBD9jgDy8Kfo1AvZZHneohOw5IBGIqWtPoKrzcm+RB/Sqe9ceeArjwAus9GiCjB1jknqTPV2VQFnGrgc8IK5YtcXG5g0GjrnTY3pPwQPsMlgvhL9HMhBF6/9WvUbGJFONVyZRZAZrnwAm2vuVByYeU7jU3KKseIUMGRJhBhmJAGoOhPwg0Z3bM7abdWbOJLefpG3LwX8BzozjdjgLB7llBZtGxd5EtJ7Bp0SXR+3n0s5I38vn+TlTKU//gZbigmtWlHgVi9pLN+x1K/EaDBxX1NkWnDxh0zXyIOwsBDQgLdkxwQMk6ccs/+qEp2BPPn6QswzIU+ix4pv583B5awOF9e4j3lDvJ5gSPKgCcEUnX5oSBNIrwy+MIfkrsk6f7VDFmsLcnFTFrCH1Xc0UnHRNDpHOKzPwJPYCbBVCmfcQ362knWM0ZBbjc13ZaCkhAXPB4vV1dtoo8GtQTEkXjWZMFrUQ0M19zH9wsXHSPYaFCaAQgpwjVRyiVaQfXBxClUXdb+hd+ulBW2TCl8WVGGtLtzUj6r+aUE8KeMOSnt0E8Sp3vGzFb15xAKDN6c4yYEMvqtYr7Bi63c6GEOToyQbwoExGY7e0w8BqFhFXXI9xBkPnchJZzGAHlsZY3sKtjtV4mMRF2mwOwybLTZMDQdrtOdXMauVHuEmw1nzPpi7vZKMz1LZzapN0WRsMoT+IojoMeuePzUNeHA3IZ/6rN9IKdIaTM8XERLNtJFbZoI6933e50W+dOlrag==",n:600000};const u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));const K='wg_pw';
+async function open_(pw,save){const enc=new TextEncoder();const base=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(D.s),iterations:D.n,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+ const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:u(D.i)},key,u(D.c));if(save)try{localStorage.setItem(K,pw)}catch(e){}
+ const html=new TextDecoder().decode(pt);document.open();document.write(html);document.close()}
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.textContent='...';
+ try{await open_(document.getElementById('pw').value,document.getElementById('rem').checked)}catch(x){document.getElementById('err').textContent='الرقم غلط · Wrong password';b.textContent='فتح · Open'}};
+try{const p=localStorage.getItem(K);if(p)open_(p,false).catch(()=>localStorage.removeItem(K))}catch(e){}
+</script></body></html>
